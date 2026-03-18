@@ -2,48 +2,15 @@ import java.util.Scanner;
 
 public class WEEK78PROBS {
 
-    public static int[] findFactors(int number) {
-        int count = 0;
-        for (int i = 1; i <= number; i++) {
-            if (number % i == 0) {
-                count++;
-            }
+    public static int sumRecursive(int n) {
+        if (n <= 1) {
+            return n;
         }
-
-        int[] factors = new int[count];
-
-        int index = 0;
-        for (int i = 1; i <= number; i++) {
-            if (number % i == 0) {
-                factors[index] = i;
-                index++;
-            }
-        }
-        return factors;
+        return n + sumRecursive(n - 1);
     }
 
-    public static int findSum(int[] factors) {
-        int sum = 0;
-        for (int factor : factors) {
-            sum += factor;
-        }
-        return sum;
-    }
-
-    public static long findProduct(int[] factors) {
-        long product = 1;
-        for (int factor : factors) {
-            product *= factor;
-        }
-        return product;
-    }
-
-    public static double findSumOfSquares(int[] factors) {
-        double sumOfSquares = 0;
-        for (int factor : factors) {
-            sumOfSquares += Math.pow(factor, 2);
-        }
-        return sumOfSquares;
+    public static int sumFormula(int n) {
+        return n * (n + 1) / 2;
     }
 
     public static void main(String[] args) {
@@ -51,17 +18,16 @@ public class WEEK78PROBS {
 
         int number = input.nextInt();
 
-        int[] factors = findFactors(number);
+        if (number < 1) {
+            System.out.println(number + " is not a Natural number");
+        } else {
+            int recursiveResult = sumRecursive(number);
+            int formulaResult   = sumFormula(number);
 
-        System.out.print("Factors of " + number + ": ");
-        for (int factor : factors) {
-            System.out.print(factor + " ");
+            System.out.println("Sum using Recursion: " + recursiveResult);
+            System.out.println("Sum using Formula:   " + formulaResult);
+            System.out.println("Both results match:  " + (recursiveResult == formulaResult));
         }
-        System.out.println();
-
-        System.out.println("Sum of factors: "           + findSum(factors));
-        System.out.println("Sum of squares of factors: " + findSumOfSquares(factors));
-        System.out.println("Product of factors: "       + findProduct(factors));
 
         input.close();
     }
